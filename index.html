@@ -1,0 +1,821 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>D.K Lampisteria — Professional 24h</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --navy: #0d1f2d;
+    --steel: #1a3a4f;
+    --aqua: #00b4d8;
+    --aqua-light: #90e0ef;
+    --cream: #f5f0e8;
+    --warm-white: #fafaf7;
+    --orange: #e07b39;
+    --text-dark: #0d1f2d;
+    --text-mid: #4a6278;
+  }
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--warm-white);
+    color: var(--text-dark);
+    overflow-x: hidden;
+  }
+
+  /* ── NAV ── */
+  nav {
+    position: fixed; top: 0; left: 0; right: 0;
+    z-index: 100;
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 1.2rem 5%;
+    background: rgba(13,31,45,0.92);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid rgba(0,180,216,0.2);
+  }
+  .logo {
+    font-family: 'DM Serif Display', serif;
+    font-size: 1.6rem;
+    color: var(--cream);
+    letter-spacing: -0.02em;
+  }
+  .logo span { color: var(--aqua); }
+  nav a {
+    color: rgba(245,240,232,0.7);
+    text-decoration: none;
+    font-size: 0.88rem;
+    font-weight: 500;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    margin-left: 2rem;
+    transition: color 0.2s;
+  }
+  nav a:hover { color: var(--aqua-light); }
+  .nav-cta {
+    background: var(--aqua);
+    color: var(--navy) !important;
+    padding: 0.5rem 1.2rem;
+    border-radius: 4px;
+    font-weight: 600 !important;
+    transition: background 0.2s, transform 0.15s !important;
+  }
+  .nav-cta:hover { background: var(--aqua-light) !important; transform: translateY(-1px); }
+
+  /* ── HERO ── */
+  .hero {
+    min-height: 100vh;
+    background: var(--navy);
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    align-items: center;
+    position: relative;
+    overflow: hidden;
+  }
+  .hero::before {
+    content: '';
+    position: absolute; inset: 0;
+    background: radial-gradient(ellipse 70% 80% at 80% 50%, rgba(0,180,216,0.12) 0%, transparent 70%);
+    pointer-events: none;
+  }
+  .hero-grid-lines {
+    position: absolute; inset: 0;
+    background-image:
+      linear-gradient(rgba(0,180,216,0.04) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(0,180,216,0.04) 1px, transparent 1px);
+    background-size: 60px 60px;
+  }
+  .hero-content {
+    padding: 9rem 5% 5rem 8%;
+    position: relative; z-index: 2;
+    animation: fadeUp 0.9s ease both;
+  }
+  .hero-badge {
+    display: inline-flex; align-items: center; gap: 0.5rem;
+    background: rgba(0,180,216,0.12);
+    border: 1px solid rgba(0,180,216,0.3);
+    border-radius: 100px;
+    padding: 0.3rem 1rem;
+    font-size: 0.78rem;
+    font-weight: 600;
+    color: var(--aqua);
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    margin-bottom: 1.6rem;
+  }
+  .hero-badge::before { content: '●'; font-size: 0.5rem; animation: pulse 1.5s infinite; }
+  @keyframes pulse { 0%,100%{opacity:1} 50%{opacity:0.3} }
+
+  .hero h1 {
+    font-family: 'DM Serif Display', serif;
+    font-size: clamp(2.8rem, 4.5vw, 5rem);
+    line-height: 1.08;
+    color: var(--cream);
+    letter-spacing: -0.02em;
+    margin-bottom: 1.5rem;
+  }
+  .hero h1 em { color: var(--aqua); font-style: italic; }
+  .hero p {
+    font-size: 1.05rem;
+    line-height: 1.7;
+    color: rgba(245,240,232,0.65);
+    max-width: 420px;
+    margin-bottom: 2.5rem;
+  }
+  .hero-cta {
+    display: flex; gap: 1rem; flex-wrap: wrap;
+  }
+  .btn-primary {
+    display: inline-flex; align-items: center; gap: 0.6rem;
+    background: var(--aqua);
+    color: var(--navy);
+    padding: 0.9rem 2rem;
+    border-radius: 6px;
+    font-weight: 700;
+    font-size: 1rem;
+    text-decoration: none;
+    border: none; cursor: pointer;
+    transition: background 0.2s, transform 0.15s, box-shadow 0.2s;
+    box-shadow: 0 4px 24px rgba(0,180,216,0.35);
+  }
+  .btn-primary:hover { background: var(--aqua-light); transform: translateY(-2px); box-shadow: 0 8px 32px rgba(0,180,216,0.45); }
+  .btn-secondary {
+    display: inline-flex; align-items: center; gap: 0.6rem;
+    background: transparent;
+    color: var(--cream);
+    padding: 0.9rem 2rem;
+    border-radius: 6px;
+    font-weight: 600;
+    font-size: 1rem;
+    text-decoration: none;
+    border: 1px solid rgba(245,240,232,0.25);
+    cursor: pointer;
+    transition: background 0.2s, border-color 0.2s;
+  }
+  .btn-secondary:hover { background: rgba(245,240,232,0.07); border-color: rgba(245,240,232,0.5); }
+
+  .hero-visual {
+    position: relative; z-index: 2;
+    display: flex; align-items: center; justify-content: center;
+    padding: 9rem 8% 5rem 2rem;
+    animation: fadeUp 0.9s 0.2s ease both;
+    opacity: 0;
+  }
+  .hero-card {
+    background: rgba(26,58,79,0.6);
+    border: 1px solid rgba(0,180,216,0.2);
+    border-radius: 16px;
+    padding: 2.5rem;
+    backdrop-filter: blur(20px);
+    max-width: 340px;
+    width: 100%;
+  }
+  .service-badge-24 {
+    display: flex; align-items: center; justify-content: center;
+    flex-direction: column;
+    width: 100px; height: 100px;
+    background: linear-gradient(135deg, var(--aqua), #0077b6);
+    border-radius: 50%;
+    margin: 0 auto 1.5rem;
+    box-shadow: 0 0 40px rgba(0,180,216,0.4);
+  }
+  .service-badge-24 .big-num {
+    font-family: 'DM Serif Display', serif;
+    font-size: 2.2rem;
+    color: white;
+    line-height: 1;
+  }
+  .service-badge-24 .small-h {
+    font-size: 0.75rem;
+    font-weight: 700;
+    color: rgba(255,255,255,0.8);
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+  }
+  .hero-card h3 {
+    font-family: 'DM Serif Display', serif;
+    font-size: 1.5rem;
+    color: var(--cream);
+    text-align: center;
+    margin-bottom: 0.5rem;
+  }
+  .hero-card p {
+    font-size: 0.88rem;
+    color: rgba(245,240,232,0.6);
+    text-align: center;
+    margin-bottom: 1.5rem;
+    line-height: 1.6;
+  }
+  .call-btn {
+    display: flex; align-items: center; justify-content: center; gap: 0.6rem;
+    width: 100%;
+    background: var(--orange);
+    color: white;
+    padding: 0.9rem;
+    border-radius: 8px;
+    font-weight: 700;
+    font-size: 1.05rem;
+    text-decoration: none;
+    border: none; cursor: pointer;
+    transition: background 0.2s, transform 0.15s;
+    box-shadow: 0 4px 20px rgba(224,123,57,0.4);
+  }
+  .call-btn:hover { background: #c9622a; transform: translateY(-2px); }
+  .phone-icon { font-size: 1.1rem; }
+  .stats-row {
+    display: grid; grid-template-columns: 1fr 1fr;
+    gap: 1rem; margin-top: 1.2rem;
+  }
+  .stat-item {
+    background: rgba(0,180,216,0.08);
+    border: 1px solid rgba(0,180,216,0.15);
+    border-radius: 8px;
+    padding: 0.8rem;
+    text-align: center;
+  }
+  .stat-num {
+    font-family: 'DM Serif Display', serif;
+    font-size: 1.6rem;
+    color: var(--aqua);
+  }
+  .stat-label {
+    font-size: 0.72rem;
+    color: rgba(245,240,232,0.5);
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+  }
+
+  /* ── SERVICES ── */
+  .services {
+    padding: 7rem 8%;
+    background: var(--warm-white);
+  }
+  .section-header {
+    display: flex; align-items: flex-end; justify-content: space-between;
+    margin-bottom: 3.5rem;
+    flex-wrap: wrap; gap: 1rem;
+  }
+  .section-label {
+    font-size: 0.78rem;
+    font-weight: 600;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--aqua);
+    margin-bottom: 0.6rem;
+  }
+  .section-title {
+    font-family: 'DM Serif Display', serif;
+    font-size: clamp(2rem, 3.5vw, 3rem);
+    color: var(--navy);
+    line-height: 1.1;
+    letter-spacing: -0.02em;
+  }
+  .services-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 1.5rem;
+  }
+  .service-card {
+    position: relative;
+    background: white;
+    border: 1px solid rgba(13,31,45,0.08);
+    border-radius: 14px;
+    padding: 2.2rem;
+    overflow: hidden;
+    cursor: pointer;
+    transition: transform 0.25s, box-shadow 0.25s, border-color 0.25s;
+    animation: fadeUp 0.6s ease both;
+  }
+  .service-card:nth-child(1) { animation-delay: 0.1s; }
+  .service-card:nth-child(2) { animation-delay: 0.2s; }
+  .service-card:nth-child(3) { animation-delay: 0.3s; }
+  .service-card:nth-child(4) { animation-delay: 0.4s; }
+  .service-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 16px 40px rgba(13,31,45,0.12);
+    border-color: rgba(0,180,216,0.3);
+  }
+  .service-card::before {
+    content: '';
+    position: absolute; top: 0; left: 0; right: 0; height: 3px;
+    background: linear-gradient(90deg, var(--aqua), var(--aqua-light));
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform 0.3s;
+  }
+  .service-card:hover::before { transform: scaleX(1); }
+  .service-icon {
+    width: 52px; height: 52px;
+    background: linear-gradient(135deg, rgba(0,180,216,0.12), rgba(0,180,216,0.05));
+    border: 1px solid rgba(0,180,216,0.2);
+    border-radius: 12px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 1.5rem;
+    margin-bottom: 1.2rem;
+  }
+  .service-card h3 {
+    font-family: 'DM Serif Display', serif;
+    font-size: 1.35rem;
+    color: var(--navy);
+    margin-bottom: 0.6rem;
+    letter-spacing: -0.01em;
+  }
+  .service-card p {
+    font-size: 0.9rem;
+    line-height: 1.65;
+    color: var(--text-mid);
+    margin-bottom: 1.4rem;
+  }
+  .service-more {
+    display: inline-flex; align-items: center; gap: 0.4rem;
+    font-size: 0.85rem;
+    font-weight: 600;
+    color: var(--aqua);
+    text-decoration: none;
+    letter-spacing: 0.02em;
+    transition: gap 0.2s;
+    border: none; background: none; cursor: pointer;
+    padding: 0;
+  }
+  .service-more:hover { gap: 0.7rem; }
+  .service-more span { font-size: 1rem; }
+
+  /* ── SERVICE DETAIL MODAL ── */
+  .modal-overlay {
+    display: none;
+    position: fixed; inset: 0;
+    background: rgba(13,31,45,0.75);
+    backdrop-filter: blur(6px);
+    z-index: 200;
+    align-items: center;
+    justify-content: center;
+    padding: 2rem;
+  }
+  .modal-overlay.active { display: flex; }
+  .modal {
+    background: white;
+    border-radius: 16px;
+    padding: 2.5rem;
+    max-width: 480px;
+    width: 100%;
+    position: relative;
+    animation: fadeUp 0.3s ease;
+  }
+  .modal-close {
+    position: absolute; top: 1.2rem; right: 1.2rem;
+    background: rgba(13,31,45,0.08);
+    border: none; border-radius: 50%;
+    width: 36px; height: 36px;
+    cursor: pointer; font-size: 1.1rem;
+    display: flex; align-items: center; justify-content: center;
+    transition: background 0.2s;
+  }
+  .modal-close:hover { background: rgba(13,31,45,0.14); }
+  .modal h2 {
+    font-family: 'DM Serif Display', serif;
+    font-size: 1.7rem;
+    color: var(--navy);
+    margin: 1rem 0 0.6rem;
+  }
+  .modal p {
+    color: var(--text-mid);
+    line-height: 1.7;
+    font-size: 0.95rem;
+    margin-bottom: 1.2rem;
+  }
+  .modal ul {
+    list-style: none;
+    margin-bottom: 1.5rem;
+  }
+  .modal ul li {
+    padding: 0.45rem 0;
+    border-bottom: 1px solid rgba(13,31,45,0.06);
+    font-size: 0.9rem;
+    color: var(--text-dark);
+    display: flex; gap: 0.7rem; align-items: center;
+  }
+  .modal ul li::before { content: '→'; color: var(--aqua); font-weight: 700; }
+
+  /* ── CONTACT ── */
+  .contact {
+    padding: 7rem 8%;
+    background: var(--navy);
+    position: relative;
+    overflow: hidden;
+  }
+  .contact::before {
+    content: '';
+    position: absolute; top: -200px; right: -200px;
+    width: 600px; height: 600px;
+    background: radial-gradient(circle, rgba(0,180,216,0.08), transparent 70%);
+    pointer-events: none;
+  }
+  .contact-inner {
+    display: grid;
+    grid-template-columns: 1fr 1.3fr;
+    gap: 5rem;
+    align-items: start;
+    position: relative; z-index: 1;
+  }
+  .contact-info .section-title { color: var(--cream); }
+  .contact-info p {
+    color: rgba(245,240,232,0.6);
+    line-height: 1.7;
+    margin-top: 1rem;
+    font-size: 0.98rem;
+    max-width: 380px;
+  }
+  .contact-details { margin-top: 2.5rem; }
+  .contact-item {
+    display: flex; align-items: center; gap: 1rem;
+    margin-bottom: 1.2rem;
+  }
+  .contact-icon {
+    width: 44px; height: 44px;
+    background: rgba(0,180,216,0.12);
+    border: 1px solid rgba(0,180,216,0.25);
+    border-radius: 10px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 1.1rem;
+    flex-shrink: 0;
+  }
+  .contact-item-text strong {
+    display: block;
+    color: var(--cream);
+    font-size: 0.9rem;
+    font-weight: 600;
+    margin-bottom: 0.15rem;
+  }
+  .contact-item-text span {
+    color: rgba(245,240,232,0.5);
+    font-size: 0.85rem;
+  }
+
+  /* Form */
+  .contact-form {
+    background: rgba(255,255,255,0.04);
+    border: 1px solid rgba(0,180,216,0.15);
+    border-radius: 16px;
+    padding: 2.5rem;
+  }
+  .contact-form h3 {
+    font-family: 'DM Serif Display', serif;
+    font-size: 1.4rem;
+    color: var(--cream);
+    margin-bottom: 1.8rem;
+    letter-spacing: -0.01em;
+  }
+  .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+  .field { margin-bottom: 1.1rem; }
+  .field label {
+    display: block;
+    font-size: 0.78rem;
+    font-weight: 600;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+    color: rgba(245,240,232,0.5);
+    margin-bottom: 0.4rem;
+  }
+  .field input,
+  .field select,
+  .field textarea {
+    width: 100%;
+    background: rgba(255,255,255,0.06);
+    border: 1px solid rgba(0,180,216,0.15);
+    border-radius: 8px;
+    padding: 0.75rem 1rem;
+    color: var(--cream);
+    font-family: 'DM Sans', sans-serif;
+    font-size: 0.92rem;
+    outline: none;
+    transition: border-color 0.2s, background 0.2s;
+  }
+  .field input:focus,
+  .field select:focus,
+  .field textarea:focus {
+    border-color: var(--aqua);
+    background: rgba(0,180,216,0.06);
+  }
+  .field select { appearance: none; cursor: pointer; }
+  .field textarea { resize: vertical; min-height: 90px; }
+  .field input::placeholder,
+  .field textarea::placeholder { color: rgba(245,240,232,0.25); }
+  .field select option { background: var(--navy); color: var(--cream); }
+  .submit-btn {
+    width: 100%;
+    background: var(--aqua);
+    color: var(--navy);
+    border: none;
+    border-radius: 8px;
+    padding: 1rem;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 1rem;
+    font-weight: 700;
+    cursor: pointer;
+    margin-top: 0.5rem;
+    transition: background 0.2s, transform 0.15s, box-shadow 0.2s;
+    box-shadow: 0 4px 20px rgba(0,180,216,0.3);
+    letter-spacing: 0.02em;
+  }
+  .submit-btn:hover { background: var(--aqua-light); transform: translateY(-2px); box-shadow: 0 8px 28px rgba(0,180,216,0.4); }
+  .success-msg {
+    display: none;
+    text-align: center;
+    padding: 2rem;
+    color: var(--aqua-light);
+    font-size: 1.05rem;
+  }
+  .success-msg .big-check { font-size: 3rem; margin-bottom: 1rem; display: block; }
+
+  /* ── FOOTER ── */
+  footer {
+    background: #070f16;
+    padding: 3rem 8%;
+    display: flex; align-items: center; justify-content: space-between;
+    flex-wrap: wrap; gap: 1rem;
+    border-top: 1px solid rgba(0,180,216,0.1);
+  }
+  footer .logo { font-size: 1.3rem; }
+  footer p {
+    font-size: 0.82rem;
+    color: rgba(245,240,232,0.35);
+  }
+
+  /* ── ANIMATIONS ── */
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(28px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  /* ── RESPONSIVE ── */
+  @media (max-width: 900px) {
+    .hero { grid-template-columns: 1fr; }
+    .hero-content { padding: 8rem 6% 2rem; }
+    .hero-visual { padding: 2rem 6% 5rem; }
+    .services-grid { grid-template-columns: 1fr; }
+    .contact-inner { grid-template-columns: 1fr; gap: 3rem; }
+    .form-row { grid-template-columns: 1fr; }
+    nav .nav-links { display: none; }
+  }
+  @media (max-width: 600px) {
+    .hero h1 { font-size: 2.4rem; }
+    .services, .contact { padding: 5rem 5%; }
+    .contact-form { padding: 1.8rem; }
+    footer { flex-direction: column; text-align: center; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="logo">D.K <span>Lampisteria</span></div>
+  <div class="nav-links">
+    <a href="#servicios">Serveis</a>
+    <a href="#contacto">Contacte</a>
+    <a href="#contacto" class="nav-cta">Trucar ara</a>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-grid-lines"></div>
+  <div class="hero-content">
+    <div class="hero-badge">Servei 24 hores</div>
+    <h1>Lampisteria<br>professional<br><em>quan la necessites</em></h1>
+    <p>Urgències, instal·lacions i manteniment. Arribem al teu domicili en menys de 60 minuts, els 365 dies de l'any.</p>
+    <div class="hero-cta">
+      <a href="tel:+34632450585" class="btn-primary">
+        📞 Trucar ara
+      </a>
+      <a href="#contacto" class="btn-secondary">Demanar pressupost →</a>
+    </div>
+  </div>
+  <div class="hero-visual">
+    <div class="hero-card">
+      <div class="service-badge-24">
+        <span class="big-num">24</span>
+        <span class="small-h">horas</span>
+      </div>
+      <h3>Servei d'emergència</h3>
+      <p>Disponibles en qualsevol moment. Truca'ns i serem a casa teva al més aviat possible.</p>
+      <a href="tel:+34632450585" class="call-btn">
+        <span class="phone-icon">📞</span> Trucar: +34 632 450 585
+      </a>
+      <div class="stats-row">
+        <div class="stat-item">
+          <div class="stat-num">+1200</div>
+          <div class="stat-label">Clients</div>
+        </div>
+        <div class="stat-item">
+          <div class="stat-num">15 min</div>
+          <div class="stat-label">Resposta</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SERVICES -->
+<section class="services" id="servicios">
+  <div class="section-header">
+    <div>
+      <div class="section-label">Els nostres serveis</div>
+      <h2 class="section-title">Tot el que<br>necessites</h2>
+    </div>
+  </div>
+  <div class="services-grid">
+    <div class="service-card" onclick="openModal('electricitat')">
+      <div class="service-icon">⚡</div>
+      <h3>Electricitat</h3>
+      <p>Instal·lacions elèctriques, quadres de distribució, canvi d'endolls i interruptors, detecció d'avaries i certificats elèctrics.</p>
+      <button class="service-more">Veure més <span>→</span></button>
+    </div>
+    <div class="service-card" onclick="openModal('lampisteria')">
+      <div class="service-icon">🔧</div>
+      <h3>Lampisteria Bàsica</h3>
+      <p>Reparació de fuites, canvi d'aixetes i cisternes, desembussaments, instal·lació d'electrodomèstics i revisions de canonades.</p>
+      <button class="service-more">Veure més <span>→</span></button>
+    </div>
+    <div class="service-card" onclick="openModal('reparacions')">
+      <div class="service-icon">🛠️</div>
+      <h3>Reparacions</h3>
+      <p>Reparació de rajoles, portes, finestres, serralleria, petites obres i tot tipus d'avaries domèstiques urgents.</p>
+      <button class="service-more">Veure més <span>→</span></button>
+    </div>
+    <div class="service-card" onclick="openModal('pintura')">
+      <div class="service-icon">🎨</div>
+      <h3>Servei de Pintura</h3>
+      <p>Pintura interior i exterior, impermeabilització de terrasses, tractament d'humitats, gotelé i acabats decoratius.</p>
+      <button class="service-more">Veure més <span>→</span></button>
+    </div>
+  </div>
+</section>
+
+<!-- MODAL -->
+<div class="modal-overlay" id="modalOverlay" onclick="closeModal(event)">
+  <div class="modal" id="modalContent">
+    <button class="modal-close" onclick="closeModalDirect()">✕</button>
+    <div id="modalBody"></div>
+  </div>
+</div>
+
+<!-- CONTACT -->
+<section class="contact" id="contacto">
+  <div class="contact-inner">
+    <div class="contact-info">
+      <div class="section-label">Contacte</div>
+      <h2 class="section-title">Formulari<br>de contacte</h2>
+      <p>Tens una avaria o vols un pressupost? Omple el formulari i et contactem el més aviat possible.</p>
+      <div class="contact-details">
+        <div class="contact-item">
+          <div class="contact-icon">📞</div>
+          <div class="contact-item-text">
+            <strong>Telèfon 24h</strong>
+            <span>+34 632 450 585</span>
+          </div>
+        </div>
+        <div class="contact-item">
+          <div class="contact-icon">📧</div>
+          <div class="contact-item-text">
+            <strong>Email</strong>
+            <span>info.sdmanifix@gmail.com</span>
+          </div>
+        </div>
+        <div class="contact-item">
+          <div class="contact-icon">📍</div>
+          <div class="contact-item-text">
+            <strong>Zona de servei</strong>
+            <span>Barcelona i rodalies</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="contact-form">
+      <h3>Explica'ns què necessites</h3>
+      <div id="formContainer">
+        <div class="form-row">
+          <div class="field">
+            <label>Nom</label>
+            <input type="text" placeholder="El teu nom">
+          </div>
+          <div class="field">
+            <label>Cognoms</label>
+            <input type="text" placeholder="Els teus cognoms">
+          </div>
+        </div>
+        <div class="field">
+          <label>Telèfon</label>
+          <input type="tel" placeholder="+34 600 000 000">
+        </div>
+        <div class="field">
+          <label>Servei</label>
+          <select>
+            <option value="" disabled selected>Selecciona un servei</option>
+            <option>Electricitat</option>
+            <option>Lampisteria bàsica</option>
+            <option>Reparacions</option>
+            <option>Servei de pintura</option>
+            <option>Urgència / Emergència</option>
+            <option>Altre</option>
+          </select>
+        </div>
+        <div class="field">
+          <label>Observacions</label>
+          <textarea placeholder="Descriu breument el problema o el que necessites..."></textarea>
+        </div>
+        <button class="submit-btn" onclick="submitForm()">Enviar sol·licitud →</button>
+      </div>
+      <div class="success-msg" id="successMsg">
+        <span class="big-check">✅</span>
+        <strong>Sol·licitud enviada amb èxit!</strong><br>
+        <p style="margin-top:0.5rem;color:rgba(245,240,232,0.6);font-size:0.9rem;">Ens posarem en contacte amb tu el més aviat possible.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="logo">D.K <span>Lampisteria</span></div>
+  <p>© 2026 D.K Lampisteria · Tots els drets reservats</p>
+  <p>Servei disponible 24h · 365 dies</p>
+</footer>
+
+<script>
+  const modalData = {
+    electricitat: {
+      icon: '⚡',
+      title: 'Electricitat',
+      desc: 'Oferim un servei complet d\'instal·lacions i reparacions elèctriques per a llars i negocis, amb tècnics certificats i materials de primera qualitat.',
+      items: ['Instal·lació de quadres elèctrics', 'Canvi d\'endolls i interruptors', 'Detecció i reparació d\'avaries', 'Certificats elèctrics oficials', 'Il·luminació LED i domòtica', 'Emergències elèctriques 24h']
+    },
+    lampisteria: {
+      icon: '🔧',
+      title: 'Lampisteria Bàsica',
+      desc: 'Resolem qualsevol problema de lampisteria, des d\'una petita fuita fins a una instal·lació completa, amb rapidesa i garantia de treball.',
+      items: ['Reparació de fuites i canonades', 'Canvi d\'aixetes i cisternes', 'Desembussaments professionals', 'Instal·lació d\'electrodomèstics', 'Revisió d\'instal·lacions', 'Servei d\'urgència 24h']
+    },
+    reparacions: {
+      icon: '🛠️',
+      title: 'Reparacions',
+      desc: 'La teva llar en perfecte estat. Ens encarreguem de tot tipus de reparacions domèstiques amb professionals especialitzats en cada àrea.',
+      items: ['Reparació de rajoles i terres', 'Serralleria d\'urgència', 'Arranjament de portes i finestres', 'Petites obres i reformes', 'Muntatge de mobles i prestatgeries', 'Reparació de persianes i tancaments']
+    },
+    pintura: {
+      icon: '🎨',
+      title: 'Servei de Pintura',
+      desc: 'Dóna una nova vida als teus espais amb el nostre servei de pintura professional, amb acabats de qualitat i pressupost sense compromís.',
+      items: ['Pintura interior i exterior', 'Tractament d\'humitats', 'Impermeabilització de terrasses', 'Gotelé i textures decoratives', 'Lacat de portes i mobles', 'Restauració de façanes']
+    }
+  };
+
+  function openModal(key) {
+    const d = modalData[key];
+    document.getElementById('modalBody').innerHTML = `
+      <div style="font-size:2.5rem;margin-bottom:0.5rem">${d.icon}</div>
+      <h2>${d.title}</h2>
+      <p>${d.desc}</p>
+      <ul>${d.items.map(i => `<li>${i}</li>`).join('')}</ul>
+      <a href="#contacto" class="btn-primary" onclick="closeModalDirect()" style="display:inline-flex;text-decoration:none;margin-top:0.5rem">Sol·licitar aquest servei →</a>
+    `;
+    document.getElementById('modalOverlay').classList.add('active');
+    document.body.style.overflow = 'hidden';
+  }
+
+  function closeModal(e) {
+    if (e.target === document.getElementById('modalOverlay')) closeModalDirect();
+  }
+  function closeModalDirect() {
+    document.getElementById('modalOverlay').classList.remove('active');
+    document.body.style.overflow = '';
+  }
+
+  function submitForm() {
+    document.getElementById('formContainer').style.display = 'none';
+    document.getElementById('successMsg').style.display = 'block';
+  }
+
+  // Intersection observer for fade-in on scroll
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(e => {
+      if (e.isIntersecting) {
+        e.target.style.animationPlayState = 'running';
+        observer.unobserve(e.target);
+      }
+    });
+  }, { threshold: 0.15 });
+
+  document.querySelectorAll('.service-card').forEach(el => {
+    el.style.animationPlayState = 'paused';
+    observer.observe(el);
+  });
+</script>
+</body>
+</html>
